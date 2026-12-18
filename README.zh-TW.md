@@ -9,17 +9,19 @@
 
 ![SmartViewCube 20 秒功能操作示範](docs/SmartViewCube-20s.gif)
 
-使用 Mac Rhino 9 的實際視窗畫面，透過 MCP 指令與外掛回呼自動操作，加入中文字幕。包含顯示／隱藏、拖曳旋轉、選取物件中心旋轉、面／邊／角視角、投影切換、返回視角、C 工作平面跟隨，以及平面與曲面的 Focus／Flip／Back。GIF 無聲循環播放。[原尺寸 GIF 與 MP4](https://github.com/ZionW/ononSmartView/releases/tag/v0.2.0-beta.1)。
+使用 Mac Rhino 9 的實際視窗畫面，透過 MCP 指令與外掛回呼自動操作，加入中文字幕。包含顯示／隱藏、拖曳旋轉、選取物件中心旋轉、面／邊／角視角、投影切換、返回視角、C 工作平面跟隨，以及平面與曲面的 Focus／Flip／Back。GIF 無聲循環播放。
 
-## 請選擇對應版本
+## 下載最新版 Yak
 
-| Rhino | 執行環境 | macOS | Windows |
-| --- | --- | --- | --- |
-| 7 | .NET Framework 4.8／Mono、AnyCPU | `rhino7-mac.macrhi` | `rh7_0-win.yak` 或 `rhino7-windows-rhp.zip` |
-| 8.35+ | .NET 8、AnyCPU | `rhino8-mac.macrhi` | `rh8_35-win.yak` 或 `rhino8-windows-rhp.zip` |
-| 使用 .NET 10 的 9 | .NET 10、AnyCPU | `rhino9-mac.macrhi` | `rh9_0-win.yak` 或 `rhino9-windows-rhp.zip` |
+[前往 v0.2.0-beta.1 下載](https://github.com/ZionW/ononSmartView/releases/tag/v0.2.0-beta.1)。目前僅提供三個 **macOS／Windows 通用** Yak 套件：
 
-Rhino 9 套件以 SDK 9.0.26300.9402 編譯，需要使用 .NET 10 的 Rhino 9。上表顯示檔名尾碼，完整檔名另含版本號。**同一套 Rhino 只安裝對應主版本的套件。** 不包含較舊的 Rhino 8 或使用舊 .NET 執行環境的早期 Rhino 9 WIP。
+| Rhino | 套件 | 執行環境 |
+| --- | --- | --- |
+| 7 | `ononsmartview-0.2.0-beta.1-rh7_0-any.yak` | .NET Framework 4.8／Mono |
+| 8.35+ | `ononsmartview-0.2.0-beta.1-rh8_35-any.yak` | .NET 8 |
+| 9（.NET 10） | `ononsmartview-0.2.0-beta.1-rh9_0-any.yak` | .NET 10 |
+
+`any` 表示 Mac／Windows 通用，仍需依 Rhino 主版本選擇。Rhino 9 套件以 SDK 9.0.26300.9402 編譯，需要使用 .NET 10 的 Rhino 9。不包含較舊的 Rhino 8 或使用舊 .NET 的早期 Rhino 9 WIP。舊安裝包、MacRHI 與手動安裝 ZIP 已移除。
 
 ## 功能
 
@@ -45,34 +47,29 @@ Rhino 9 套件以 SDK 9.0.26300.9402 編譯，需要使用 .NET 10 的 Rhino 9�
 
 工具列／快捷鍵巨集：`_SmartViewCube`。舊快捷鍵若使用舊名稱，請一併更改。
 
-## macOS 安裝
+## Yak 安裝（Mac／Windows）
 
-1. 到 [Releases](https://github.com/ZionW/ononSmartView/releases/tag/v0.2.0-beta.1) 下載對應 Rhino 主版本的 `.macrhi`。
-2. 關閉該 Rhino，移除本外掛的舊版本，再用指定 Rhino 開啟安裝檔。若同時裝有多版 Rhino，請使用「打開檔案的應用程式」選擇正確版本。
-3. 重新啟動 Rhino；輸入 `SmartViewCube` 切換 ViewCube。
+先下載對應 Rhino 的 `any.yak`，再以該 Rhino 隨附的 Yak CLI 安裝。以下以 Rhino 7 為例：
 
-安裝包未簽署。包內包含 `ononSmartView.rui`；Rhino 8／9 若未顯示圖示按鈕，可從工具列設定開啟它，再顯示 **SmartView** 工具列。Rhino 7 Mac 的工具列自訂方式不同，可直接輸入指令或將 `_SmartViewCube` 設為快捷鍵。
+### macOS 終端機
 
-## Windows 安裝
-
-Rhino 7、8、9 均提供 **RHP 手動安裝 ZIP**：
-
-1. 下載對應的 `rhinoN-windows-rhp.zip`，完整解壓縮至固定本機資料夾。
-2. 若 Windows 檔案內容顯示「解除封鎖」，先解除封鎖下載的 ZIP／檔案。
-3. 在對應 Rhino 執行 `PlugInManager` →「安裝」→ 選擇解壓縮後的 `ononSmartView.rhp`。不要從 ZIP 內直接開啟，安裝後不要移動該資料夾。
-4. 如需圖示按鈕，從工具列設定開啟 `ononSmartView.rui`。
-
-也可用對應 Rhino 的 Yak CLI 安裝 `.yak`。例如在 PowerShell 安裝 Rhino 7 版：
-
-```powershell
-& "$env:ProgramFiles\Rhino 7\System\Yak.exe" install "C:\Downloads\ononsmartview-0.2.0-beta.1-rh7_0-win.yak"
+```sh
+"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install "$HOME/Downloads/ononsmartview-0.2.0-beta.1-rh7_0-any.yak"
 ```
 
-Rhino 8／9 請替換程式路徑與套件檔名。`.yak` 是套件，不是 RHP 或模型；拖曳若出現「不支援的類型」，請使用 CLI。切換 Yak 與手動安裝方式前，先移除舊副本並重新啟動 Rhino，避免重複載入。
+### Windows PowerShell
+
+```powershell
+& "$env:ProgramFiles\Rhino 7\System\Yak.exe" install "$env:USERPROFILE\Downloads\ononsmartview-0.2.0-beta.1-rh7_0-any.yak"
+```
+
+Rhino 8／9 請同時更改程式路徑中的版本及套件檔名。若應用程式不在預設位置，請調整路徑。`.yak` 是安裝套件，不是 RHP 或模型；拖曳若顯示「不支援的類型」，請使用上述 CLI。安裝後重新啟動 Rhino，輸入 `SmartViewCube`。
+
+如果曾手動安裝本外掛，請先移除舊副本再使用 Yak，避免重複載入。工具列檔 `ononSmartView.rui` 已包含於 Yak 中；Rhino 8／9 可從工具列設定開啟並顯示 **SmartView**。Rhino 7 Mac 可直接使用指令或設定 `_SmartViewCube` 快捷鍵。
 
 ## 編譯與封裝
 
-本專案及版本化 source ZIP 提供原始碼。Rhino 8 使用 .NET 8 SDK，Rhino 9 使用 .NET 10 SDK，Rhino 7 使用 .NET Framework 4.8 參考組件套件。請選擇對應主版本的 RhinoCommon，不能用 Rhino 9 組件建立 Rhino 7／8 版。
+本專案提供完整原始碼。Rhino 8 使用 .NET 8 SDK，Rhino 9 使用 .NET 10 SDK，Rhino 7 使用 .NET Framework 4.8 參考組件套件。請選擇對應主版本的 RhinoCommon，不能用 Rhino 9 組件建立 Rhino 7／8 版。
 
 ```sh
 dotnet build ononSmartView.csproj -c Release -p:RhinoVersion=9

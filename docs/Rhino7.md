@@ -2,11 +2,11 @@
 
 使用 .NET Framework 4.8 / AnyCPU 及 RhinoCommon 7.0.20314.3001。
 ViewCube、Focus/Back/Flip 與 C 工作平面正對開關保留。Rhino 7 沒有 Rhino 8 Auto CPlane，C 僅跟隨手動/世界工作平面變更。
-macOS 使用 Rhino 7 開啟 macrhi；Windows 使用 Rhino 7 Yak CLI 安裝 rh7_0-win.yak。此為未實機驗證的測試版本。
+macOS／Windows 均使用 Rhino 7 的 Yak CLI 安裝最新版 rh7_0-any.yak。此為未實機驗證的測試版本。
 
 Targets .NET Framework 4.8 / AnyCPU against RhinoCommon 7.0.20314.3001.
 ViewCube, Focus/Back/Flip and C remain available. Rhino 7 has no Rhino 8 Auto CPlane; C follows manual/world plane changes.
-Open the macrhi with Rhino 7 on macOS; install the rh7_0-win.yak using Rhino 7 Yak CLI on Windows. Runtime testing has not been performed.
+Use the Rhino 7 Yak CLI to install the latest rh7_0-any.yak on either macOS or Windows. Runtime testing has not been performed.
 
 ## Build
 

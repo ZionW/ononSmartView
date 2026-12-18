@@ -9,17 +9,19 @@
 
 ![SmartViewCube: 20-second feature demonstration](docs/SmartViewCube-20s.gif)
 
-Actual Mac Rhino 9 viewport captures, operated through MCP commands and plug-in callbacks, with Traditional Chinese captions. Demonstrates show/hide, drag rotation, selected-object orbit, face/edge/corner snaps, projection switching, view reset, CPlane following, and Focus / Flip / Back on planar and curved faces. The GIF is silent and loops. [Full-resolution GIF and MP4](https://github.com/ZionW/ononSmartView/releases/tag/v0.2.0-beta.1).
+Actual Mac Rhino 9 viewport captures, operated through MCP commands and plug-in callbacks, with Traditional Chinese captions. Demonstrates show/hide, drag rotation, selected-object orbit, face/edge/corner snaps, projection switching, view reset, CPlane following, and Focus / Flip / Back on planar and curved faces. The GIF is silent and loops.
 
-## Choose your package
+## Latest Yak downloads
 
-| Rhino | Target runtime | macOS | Windows |
-| --- | --- | --- | --- |
-| 7 | .NET Framework 4.8 / Mono, AnyCPU | `rhino7-mac.macrhi` | `rh7_0-win.yak` or `rhino7-windows-rhp.zip` |
-| 8.35+ | .NET 8, AnyCPU | `rhino8-mac.macrhi` | `rh8_35-win.yak` or `rhino8-windows-rhp.zip` |
-| 9 with .NET 10 | .NET 10, AnyCPU | `rhino9-mac.macrhi` | `rh9_0-win.yak` or `rhino9-windows-rhp.zip` |
+[Download v0.2.0-beta.1](https://github.com/ZionW/ononSmartView/releases/tag/v0.2.0-beta.1). Only these three **macOS / Windows universal** packages are offered:
 
-Rhino 9 packages are built against SDK 9.0.26300.9402 and require a .NET 10 Rhino 9 build. Package filename suffixes are shown above; complete filenames include the release version. **Install only the package matching the Rhino version you intend to use.** Older Rhino 8 builds and early Rhino 9 WIP builds using older .NET runtimes are not covered.
+| Rhino | Package | Runtime |
+| --- | --- | --- |
+| 7 | `ononsmartview-0.2.0-beta.1-rh7_0-any.yak` | .NET Framework 4.8 / Mono |
+| 8.35+ | `ononsmartview-0.2.0-beta.1-rh8_35-any.yak` | .NET 8 |
+| 9 (.NET 10) | `ononsmartview-0.2.0-beta.1-rh9_0-any.yak` | .NET 10 |
+
+`any` means cross-platform; choose the correct Rhino major version. Rhino 9 packages target SDK 9.0.26300.9402 and require .NET 10. Older Rhino 8 and early Rhino 9 WIP builds using older .NET runtimes are not covered. Legacy installers, MacRHI and manual-install ZIP files have been removed.
 
 ## Features
 
@@ -45,34 +47,29 @@ Rhino 9 packages are built against SDK 9.0.26300.9402 and require a .NET 10 Rhin
 
 Toolbar / keyboard macro: `_SmartViewCube`. Update existing shortcuts that use the previous command name.
 
-## Install on macOS
+## Install Yak packages
 
-1. Download the `.macrhi` for your Rhino major version from [Releases](https://github.com/ZionW/ononSmartView/releases/tag/v0.2.0-beta.1).
-2. Quit that Rhino version, remove an older copy of this plug-in, and open the installer with the intended Rhino application (use **Open With** if several Rhino versions are installed).
-3. Restart Rhino. Run `SmartViewCube` to toggle the overlay.
+Download the matching `any.yak`, then install it with the Yak CLI bundled with that Rhino version. Examples for Rhino 7:
 
-The installer is unsigned. The bundle includes `ononSmartView.rui`. In Rhino 8/9, open it from toolbar settings and show the **SmartView** toolbar if it is not already visible. Toolbar customization differs in Rhino 7 for Mac; use the command or assign `_SmartViewCube` to a keyboard shortcut there.
+### macOS Terminal
 
-## Install on Windows
-
-**Manual RHP installation** is available for Rhino 7, 8 and 9:
-
-1. Download the matching `rhinoN-windows-rhp.zip` and extract it into a permanent local folder.
-2. If Windows Properties offers **Unblock**, unblock the downloaded archive/files.
-3. Run `PlugInManager` in the matching Rhino version, choose **Install**, and select the extracted `ononSmartView.rhp`. Do not load directly from the ZIP or move the folder afterwards.
-4. Open `ononSmartView.rui` in toolbar settings if you want the icon button.
-
-Alternatively, install the matching `.yak` from PowerShell. For Rhino 7:
-
-```powershell
-& "$env:ProgramFiles\Rhino 7\System\Yak.exe" install "C:\Downloads\ononsmartview-0.2.0-beta.1-rh7_0-win.yak"
+```sh
+"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install "$HOME/Downloads/ononsmartview-0.2.0-beta.1-rh7_0-any.yak"
 ```
 
-Replace `Rhino 7` and the package path for Rhino 8 or 9. A `.yak` is a package, not an RHP or model file; use Yak CLI if dragging it into Rhino reports an unsupported type. Remove an older installation and restart Rhino before switching between Yak and manual installation, to avoid duplicate copies.
+### Windows PowerShell
+
+```powershell
+& "$env:ProgramFiles\Rhino 7\System\Yak.exe" install "$env:USERPROFILE\Downloads\ononsmartview-0.2.0-beta.1-rh7_0-any.yak"
+```
+
+For Rhino 8/9, change both the application path and package filename. Adjust paths for nonstandard installations. A `.yak` is a package, not an RHP or model file; use CLI if dragging it into Rhino reports an unsupported type. Restart Rhino and run `SmartViewCube` after installation.
+
+Remove any older manually installed copy before switching to Yak. The package includes `ononSmartView.rui`; in Rhino 8/9, open it in toolbar settings and show the **SmartView** toolbar. Rhino 7 for Mac can use the command or a `_SmartViewCube` keyboard shortcut.
 
 ## Build and packaging
 
-Source is included in this repository and the versioned source ZIP. Use the .NET 8 SDK for Rhino 8, the .NET 10 SDK for Rhino 9, and the .NET Framework 4.8 reference-assembly package for Rhino 7. Reference the RhinoCommon SDK for the target major version; do not reference Rhino 9 assemblies when building for Rhino 7/8.
+Source is included in this repository. Use the .NET 8 SDK for Rhino 8, the .NET 10 SDK for Rhino 9, and the .NET Framework 4.8 reference-assembly package for Rhino 7. Reference the RhinoCommon SDK for the target major version; do not reference Rhino 9 assemblies when building for Rhino 7/8.
 
 ```sh
 dotnet build ononSmartView.csproj -c Release -p:RhinoVersion=9
